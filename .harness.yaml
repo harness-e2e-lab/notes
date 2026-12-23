@@ -1,0 +1,23 @@
+name: notes
+version: "1"
+image: harness/sandbox-node
+workdir: /workspace
+sidecars: []
+setup:
+  - npm ci
+verify:
+  - npm test
+requiredChecks:
+  - kind: github_actions
+    workflowPath: .github/workflows/test.yml
+    jobName: test
+limits:
+  memoryMiB: 2048
+  cpus: 2
+  pids: 512
+  workspaceGiB: 5
+  logMiB: 50
+egress:
+  allow:
+    - registry.npmjs.org # guess: ci_workflow harness-e2e-lab/notes:.github/workflows/test.yml
+contracts: []
